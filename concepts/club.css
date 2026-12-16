@@ -1,0 +1,44 @@
+.c-club body{background:#fff1f2 radial-gradient(#fecdd3 1.2px,transparent 1.3px) 0 0/22px 22px;color:#3f2a2e;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;min-height:100vh;line-height:1.65}
+.c-club .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#f43f5e}
+.c-club .bar>a{color:#fff;font-weight:800;text-decoration:none}
+.c-club .bar span{font-size:13px;color:#ffe4e6}
+.c-club .bar nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.c-club .bar nav a,.c-club .bar nav button{font:inherit;font-size:12.5px;color:#9f1239;background:#fff;border:0;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
+.c-club .room{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+.c-club h1,.c-club .room>h2{color:#9f1239}
+.c-club a{color:#be123c}
+.c-club .sub{color:#8b5a62;font-size:14px}
+.c-club .week{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.c-club .day{position:relative;display:grid;grid-template-columns:64px 1fr;gap:2px 14px;align-items:center;background:#fff;border:2px solid #fda4af;border-radius:16px;padding:12px 90px 12px 12px;color:#3f2a2e!important;text-decoration:none;box-shadow:4px 4px 0 #fecdd3;transition:transform .15s}
+.c-club .day:hover{transform:translateX(5px)}
+.c-club .day em{grid-row:span 2;font-style:normal;font-size:26px;font-weight:800;color:#fff;background:#fb7185;border-radius:12px;height:60px;display:grid;place-items:center}
+.c-club .day small{color:#8b5a62}
+.c-club .day .stamp{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-12deg);font-style:normal;font-weight:800;color:#e11d48;border:3px solid #e11d48;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;font-size:15px}
+.c-club .pad{background:#fff repeating-linear-gradient(transparent 0 31px,#ffe4e6 31px 32px);border:2px solid #fda4af;border-left:10px solid #fb7185;border-radius:12px;padding:20px 22px}
+.c-club .pad.center{text-align:center}
+.c-club .pad.center .acts{justify-content:center}
+.c-club .pad small,.c-club .slip small{color:#be123c}
+.c-club .pad h2{margin:6px 0}.c-club .pad h3{margin:22px 0 4px;color:#9f1239;font-size:16px}
+.c-club .pad ul{font-size:14.5px;padding-left:20px}
+.c-club .hello{background:#fef9c3;border-radius:10px;padding:10px 12px;transform:rotate(-.6deg)}
+.c-club .slip{background:#fffdf0;border:2px dashed #fb7185;border-radius:14px;padding:20px 22px}
+.c-club .slip h3{margin:8px 0 18px;word-break:keep-all}
+.c-club .fold{text-align:center;background:#fef9c3;border-radius:12px;padding:34px 14px}
+.c-club .fold p{margin:0 0 16px}
+.c-club .opts{display:flex;flex-direction:column;gap:9px}
+.c-club .cb{display:inline-block;font:inherit;font-size:14.5px;text-align:left;color:#3f2a2e;background:#fff;border:2px solid #fda4af;border-radius:12px;padding:11px 14px;cursor:pointer;text-decoration:none;white-space:pre-wrap}
+.c-club .cb:not(:disabled):hover{background:#fff1f2}
+.c-club .cb:disabled{cursor:default;opacity:.6}
+.c-club .cb.good{opacity:1;background:#dcfce7;border-color:#16a34a}
+.c-club .cb.bad{opacity:1;background:#fee2e2;border-color:#b91c1c}
+.c-club .cb.go{background:#e11d48;border-color:#e11d48;color:#fff;font-weight:700}
+.c-club .cb.go:hover{background:#be123c}
+.c-club .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.c-club .say{margin-top:14px;padding:12px;border-radius:12px;font-size:14px}
+.c-club .say.ok{background:#dcfce7}.c-club .say.no{background:#ffe4e6}
+.c-club .bigstamp{display:inline-grid;place-items:center;width:130px;height:130px;border:6px solid #e11d48;border-radius:50%;color:#e11d48;font-size:30px;font-weight:800;transform:rotate(-10deg);margin:10px 0}
+.c-club details{background:#fff;border:2px solid #fda4af;border-radius:12px;padding:10px 12px;margin-top:9px;font-size:14px}
+.c-club summary{cursor:pointer}
+.c-club form input,.c-club form textarea{width:100%;box-sizing:border-box;font:inherit;background:#fff;border:2px solid #fda4af;border-radius:12px;padding:12px}
+.c-club .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+@media (max-width:520px){.c-club .pad,.c-club .slip{padding:16px 12px}.c-club .day{grid-template-columns:52px 1fr;padding-right:80px}}

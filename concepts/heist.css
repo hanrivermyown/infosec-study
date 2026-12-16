@@ -1,0 +1,51 @@
+.c-heist body{background-color:#0b3a6e;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;color:#e8f1ff;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;min-height:100vh;line-height:1.6}
+.c-heist .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#072a52;border-bottom:2px solid #eab308}
+.c-heist .top>a{color:#eab308;font-weight:800;letter-spacing:.12em;text-decoration:none}
+.c-heist .top span{font-size:13px;color:#a9c8f2}
+.c-heist .top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.c-heist .top nav a,.c-heist .top nav button{font:inherit;font-size:12.5px;color:#e8f1ff;background:transparent;border:1px solid #6d9ad6;border-radius:2px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.c-heist .plan{max-width:900px;margin:0 auto;padding:26px 16px 80px}
+.c-heist a{color:#ffd95a}
+.c-heist .sub{color:#a9c8f2}
+.c-heist .stampline{display:inline-block;border:2px solid #eab308;color:#eab308;padding:3px 12px;font-size:12px;letter-spacing:.2em;transform:rotate(-2deg);margin:0}
+.c-heist h1{font-size:28px;word-break:keep-all}
+.c-heist .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.c-heist .job{display:flex;flex-direction:column;gap:4px;padding:16px;border:1.5px solid #9cc0f0;background:rgba(7,42,82,.75);color:#e8f1ff!important;text-decoration:none;position:relative}
+.c-heist .job:before{content:'';position:absolute;inset:5px;border:1px dashed rgba(156,192,240,.45);pointer-events:none}
+.c-heist .job:hover{border-color:#eab308;background:rgba(7,42,82,.95)}
+.c-heist .job small{color:#eab308;letter-spacing:.12em;font-size:11.5px}
+.c-heist .job b{font-size:17px}.c-heist .job span{font-size:13px;color:#a9c8f2}
+.c-heist .job i{font-style:normal;font-size:13px;text-align:right}
+.c-heist .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 26px}
+.c-heist .hb{display:inline-block;font:inherit;font-size:14.5px;text-align:left;color:#e8f1ff;background:rgba(7,42,82,.8);border:1.5px solid #6d9ad6;border-radius:3px;padding:11px 14px;cursor:pointer;text-decoration:none;white-space:pre-wrap}
+.c-heist .hb:not(:disabled):hover{border-color:#eab308}
+.c-heist .hb:disabled{cursor:default;opacity:.55}
+.c-heist .hb.cut{text-decoration:line-through;opacity:.3}
+.c-heist .hb.good{opacity:1;background:#14532d;border-color:#4ade80}
+.c-heist .hb.bad{opacity:1;background:#6b1b1b;border-color:#f87171}
+.c-heist .hb.go{background:#eab308;border-color:#eab308;color:#1b1500;font-weight:800}
+.c-heist .hb.member{display:flex;flex-direction:column;gap:4px;white-space:normal}
+.c-heist .member i{font-style:normal;font-size:34px}.c-heist .member small{color:#a9c8f2}
+.c-heist .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.c-heist .path{display:flex;align-items:center;margin-bottom:18px}
+.c-heist .path i{font-style:normal;width:32px;height:32px;flex:none;display:grid;place-items:center;border:1.5px solid #6d9ad6;border-radius:50%;font-size:12px;background:#072a52}
+.c-heist .path i.now{border-color:#eab308;box-shadow:0 0 0 4px rgba(234,179,8,.25)}
+.c-heist .path i.ok{background:#15803d;border-color:#4ade80}
+.c-heist .path i.no{background:#991b1b;border-color:#f87171}
+.c-heist .path i.vault{font-size:17px;border-radius:6px}
+.c-heist .path u{flex:1;border-top:2px dashed #6d9ad6;min-width:3px}
+.c-heist .sheet{background:rgba(7,42,82,.88);border:1.5px solid #9cc0f0;padding:18px 20px}
+.c-heist .sheet small{color:#eab308}
+.c-heist .sheet h3{margin:8px 0 16px;word-break:keep-all}
+.c-heist .opts{display:flex;flex-direction:column;gap:8px}
+.c-heist .peek{background:#fff8d6;color:#3b3000;padding:12px 12px 12px 30px;border-radius:3px;font-size:13.5px}
+.c-heist .memo{margin-top:14px;padding:12px;border-left:4px solid;font-size:14px}
+.c-heist .memo.ok{border-color:#4ade80;background:rgba(74,222,128,.1)}
+.c-heist .memo.no{border-color:#f87171;background:rgba(248,113,113,.1)}
+.c-heist .end{text-align:center;padding:50px 0}
+.c-heist .end .acts{justify-content:center}
+.c-heist details{background:rgba(7,42,82,.8);border:1px solid #6d9ad6;padding:10px 12px;margin-top:8px;font-size:14px}
+.c-heist summary{cursor:pointer}
+.c-heist form input,.c-heist form textarea{width:100%;box-sizing:border-box;font:inherit;color:#e8f1ff;background:#05203f;border:1.5px solid #6d9ad6;border-radius:3px;padding:12px}
+.c-heist .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;border-top:1px dashed #6d9ad6;padding-top:8px}
+@media (max-width:520px){.c-heist .path i{width:26px;height:26px;font-size:11px}.c-heist .sheet{padding:14px 12px}}

@@ -1,0 +1,45 @@
+.c-pirate body{background:#062c43 linear-gradient(180deg,#0b4f75,#04202f) fixed;color:#e9f4fa;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;min-height:100vh;line-height:1.6}
+.c-pirate .deck{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#3d2817;border-bottom:4px solid #6b4626}
+.c-pirate .deck>a{color:#f4d793;font-weight:800;text-decoration:none}
+.c-pirate .deck span{font-size:13px;color:#cdb48a}
+.c-pirate .deck nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.c-pirate .deck nav a,.c-pirate .deck nav button{font:inherit;font-size:12.5px;color:#f4e6c6;background:#553820;border:1px solid #8b6238;border-radius:7px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.c-pirate .chart{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+.c-pirate h1,.c-pirate .chart>h2{color:#f4d793}
+.c-pirate a{color:#f4d793}
+.c-pirate .sub{color:#a9cbdd}
+.c-pirate .seas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px;background:#e9d7a8;border:6px solid #8b6238;border-radius:16px;padding:18px}
+.c-pirate .sea{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;padding:16px 10px;border:2px dashed #8b6238;border-radius:44% 56% 52% 48% / 55% 45% 55% 45%;color:#3d2817!important;text-decoration:none;background:rgba(255,255,255,.3);transition:background .2s}
+.c-pirate a.sea:hover{background:rgba(255,255,255,.7)}
+.c-pirate .sea i{font-style:normal;font-size:38px}
+.c-pirate .sea small{font-size:12px;color:#6b4626}.c-pirate .sea em{font-style:normal;font-size:12px}
+.c-pirate .sea.goal{opacity:.55}.c-pirate .sea.goal.on{opacity:1;background:#fff0b3;border-style:solid}
+.c-pirate .track{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:74px;padding:0 6px;border-bottom:3px solid #4aa3cc;margin-bottom:18px}
+.c-pirate .track i{font-style:normal;font-size:22px;width:13%;text-align:center;color:#6fb6d8}
+.c-pirate .track .ship{position:absolute;bottom:26px;font-size:30px;transition:left .5s ease}
+.c-pirate .parch{background:#f1e2b8;color:#3d2817;border-radius:8px;padding:20px 22px;box-shadow:inset 0 0 40px rgba(139,98,56,.35)}
+.c-pirate .parch small{color:#8b6238}
+.c-pirate .parch h3{margin:8px 0 16px;word-break:keep-all}
+.c-pirate .opts{display:flex;flex-direction:column;gap:8px}
+.c-pirate .pb{display:inline-block;font:inherit;font-size:14.5px;text-align:left;color:#3d2817;background:#fff9e8;border:1.5px solid #8b6238;border-radius:9px;padding:11px 14px;cursor:pointer;text-decoration:none;white-space:pre-wrap}
+.c-pirate .pb:not(:disabled):hover{background:#f7e7b4}
+.c-pirate .pb:disabled{cursor:default;opacity:.6}
+.c-pirate .pb.good{opacity:1;background:#cfe8c6;border-color:#2f6b2a}
+.c-pirate .pb.bad{opacity:1;background:#f0c7bf;border-color:#8c2a1d}
+.c-pirate .pb.go{background:#8c2a1d;border-color:#8c2a1d;color:#fff5de;font-weight:800}
+.c-pirate .pb.go:hover{background:#a83626}
+.c-pirate .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.c-pirate .memo{margin-top:14px;padding:12px;border-radius:9px;font-size:14px}
+.c-pirate .memo.ok{background:#dcebd0}.c-pirate .memo.no{background:#f0d5cd}
+.c-pirate .logbook{margin-top:18px;background:#04202f;border:1px solid #2c6888;border-radius:10px;padding:10px 16px}
+.c-pirate .logbook h3{margin:0 0 6px;font-size:14px;color:#f4d793}
+.c-pirate .logbook p,.c-pirate .logbook ol{margin:0;font-size:13px;color:#a9cbdd}
+.c-pirate .logbook ol{padding-left:20px}
+.c-pirate .logbook li.no{color:#ffb1a3}
+.c-pirate .arrive{text-align:center;padding:20px 0}
+.c-pirate .arrive .acts{justify-content:center}
+.c-pirate details{background:#f1e2b8;color:#3d2817;border-radius:9px;padding:10px 12px;margin-top:8px;font-size:14px}
+.c-pirate summary{cursor:pointer}
+.c-pirate form input,.c-pirate form textarea{width:100%;box-sizing:border-box;font:inherit;color:#3d2817;background:#fff9e8;border:1.5px solid #8b6238;border-radius:9px;padding:12px}
+.c-pirate .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;border-top:1px dashed #8b6238;padding-top:8px}
+@media (max-width:520px){.c-pirate .parch{padding:16px 12px}.c-pirate .track i{font-size:17px}}
