@@ -27,8 +27,33 @@
   /* 선택된 컨셉의 CSS/JS만 불러온다 (document.write 로 순서 보장) */
   document.documentElement.className = 'c-' + Core.concept.id;
   document.title = Core.concept.name + ' · 정보보안기사';
-  document.write('<link rel="stylesheet" href="concepts/' + Core.concept.id + '.css">' +
-                 '<script src="concepts/' + Core.concept.id + '.js"><\/script>');
+  var TOOLS = !!window.TOOLS_PAGE;
+  if (TOOLS) { document.documentElement.className = ''; document.title = '학습 도구 · 정보보안기사'; }
+  Core.ready = function (cb) { Core._ready = cb; if (Core._loaded) cb(); };
+  if (!TOOLS && document.head) {
+    var wait = 2, done = function () { if (--wait === 0) { Core._loaded = true; if (Core._ready) Core._ready(); } };
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'concepts/' + Core.concept.id + '.css'; css.onload = css.onerror = done;
+    var js = document.createElement('script'); js.src = 'concepts/' + Core.concept.id + '.js'; js.onload = js.onerror = done;
+    document.head.appendChild(css); document.head.appendChild(js);
+  }
+
+  /* ── 화면 설정(집중 모드) ── */
+  Core.prefs = function (k, v) {
+    S.prefs = S.prefs || {};
+    if (k !== undefined) { S.prefs[k] = v; save(); }
+    document.documentElement.classList.toggle('focus-mode', !!S.prefs.focus);
+    return S.prefs;
+  };
+  if (document.documentElement.classList) Core.prefs();
+
+  /* ── 모든 컨셉 화면에 뜨는 '학습 도구' 버튼 ── */
+  if (!TOOLS && document.addEventListener) document.addEventListener('DOMContentLoaded', function () {
+    var a = document.createElement('a');
+    a.className = 'tools-fab'; a.href = 'tools.html';
+    var n = Core.due(QB.concat(PB)).length;
+    a.textContent = '학습 도구' + (n ? ' · 복습 ' + n : '');
+    document.body.appendChild(a);
+  });
 
   /* ── 진행 기록: 문제 id 기준이라 컨셉을 바꿔도 이어진다 ── */
   /* right: true | false | 'p'(부분 정답). opt: { text: 내가 쓴 답, unsure: 헷갈림 }
@@ -228,18 +253,22 @@
   /* ── 컨셉 선택창 (컨셉과 무관한 중립 UI. 각 컨셉 화면이 버튼만 자기 스타일로 만든다) ── */
   Core.openPicker = function () {
     var cur = Core.concept.id, ready = CONCEPTS.filter(function (c) { return c.ready; }).length;
-    var tiles = CONCEPTS.map(function (c, i) {
+    var tile = function (c) {
+      var i = CONCEPTS.indexOf(c);
       return '<button type="button" class="pk-tile' + (c.id === cur ? ' cur' : '') + '" data-id="' + c.id + '"' + (c.ready ? '' : ' disabled') + '>' +
         '<i style="background:' + c.color + '"></i><span class="pk-no">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<b>' + c.name + '</b><em>' + c.tagline + '</em>' +
         '<span class="pk-fmt">' + c.format + '</span>' +
         '<span class="pk-tag">' + (c.ready ? (c.id === cur ? '현재 컨셉' : '선택') : '준비중') + '</span></button>';
-    }).join('');
+    };
+    var tiles = CONCEPTS.filter(function (c) { return c.ready; }).map(tile).join('');
+    var soon = CONCEPTS.filter(function (c) { return !c.ready; });
+    var rest = soon.length ? '<details class="pk-soon"><summary>준비중인 컨셉 ' + soon.length + '개</summary><div class="pk-grid">' + soon.map(tile).join('') + '</div></details>' : '';
     var box = document.createElement('div');
     box.className = 'pk-scrim';
     box.innerHTML = '<div class="pk-box" role="dialog" aria-label="컨셉 선택"><div class="pk-head"><div><b>컨셉 선택</b>' +
       '<span>컨셉마다 화면·조작 방식·학습 콘텐츠의 표현이 모두 달라요. 풀이 기록과 오답은 그대로 이어집니다. (제작 완료 ' + ready + ' / ' + CONCEPTS.length + ')</span></div>' +
-      '<button type="button" class="pk-x">닫기</button></div><div class="pk-grid">' + tiles + '</div></div>';
+      '<button type="button" class="pk-x">닫기</button></div><div class="pk-grid">' + tiles + '</div>' + rest + '</div>';
     function close() { box.remove(); document.removeEventListener('keydown', esc); }
     function esc(e) { if (e.key === 'Escape') close(); }
     box.addEventListener('click', function (e) {
