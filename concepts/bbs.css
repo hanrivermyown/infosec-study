@@ -1,0 +1,42 @@
+/* BBS: 전체 화면 파란 터미널. 마우스보다 키보드. */
+html,body{background:#0000a0;color:#d8d8d8;font-family:'D2Coding','Nanum Gothic Coding','Consolas','Courier New','Malgun Gothic',monospace;font-size:15px;line-height:1.55}
+.term{min-height:100vh;display:flex;flex-direction:column;position:relative}
+.term::after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.14) 2px 3px)}
+.status{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#c0c0c0;color:#000;padding:4px 14px;font-weight:700;position:sticky;top:0;z-index:5}
+.status .sw{font:inherit;font-size:13px;font-weight:700;background:#00a8a8;color:#000;border:2px outset #fff;padding:1px 10px;cursor:pointer}
+.status .sw:active{border-style:inset}
+.screen{flex:1;padding:18px 22px 24px;max-width:980px;width:100%;margin:0 auto}
+.ln{white-space:pre-wrap;word-break:break-word;min-height:1.55em}
+.ln.wrap{padding-left:2ch;text-indent:-2ch}
+.ln.k{cursor:pointer;padding:0 4px;margin:0 -4px}
+.ln.k:hover{background:#c0c0c0;color:#000}
+.ln.k:hover .dim{color:#333}
+.bright{color:#ffff55;font-weight:700}
+.cy{color:#55ffff}
+.dim{color:#8f9bd8}
+.good{color:#55ff55;font-weight:700}
+.badc{color:#ff6b6b;font-weight:700}
+.err{color:#ff8888}
+.cmd{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;background:#000080;border-top:2px solid #c0c0c0;padding:8px 14px;z-index:5}
+.cmd label{color:#ffff55;font-weight:700}
+.cmd input{flex:1;min-width:60px;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#ffff55}
+.cmd .hint{color:#8f9bd8;font-size:12.5px;text-align:right}
+.pk-box{font-family:'Malgun Gothic',sans-serif}
+@media (max-width:700px){
+  html,body{font-size:13px}
+  .screen{padding:14px 12px 20px}
+  .cmd{flex-wrap:wrap}
+  .cmd .hint{flex-basis:100%;text-align:left}
+  .ln{font-size:12.5px}
+}
+.banner{border:4px double #ffff55;text-align:center;padding:8px;max-width:620px;margin-bottom:6px}
+.posthead{border:1px solid #ffff55;padding:6px 12px;margin:6px 0 12px}
+.col{display:inline-grid;grid-template-columns:4ch 28ch 32ch 6ch;gap:0 1ch;white-space:normal;vertical-align:top}
+.col.rk{grid-template-columns:3ch 12ch 12ch}
+.col.st{grid-template-columns:24ch auto}
+@media (max-width:700px){
+  .col{grid-template-columns:4ch 1fr 5ch}
+  .col>.dim:nth-child(3){display:none}
+  .col.rk{grid-template-columns:3ch 12ch 12ch}
+  .col.st{grid-template-columns:1fr}
+}

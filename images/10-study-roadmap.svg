@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#16213d"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)"/>
+
+  <text x="400" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="#ffffff">정보보안기사 합격 로드맵</text>
+  <text x="400" y="86" text-anchor="middle" font-size="14" fill="#94a3b8">필기 평균 60점 · 과목별 40점 이상 → 실기 60점 이상</text>
+
+  <!-- road -->
+  <path d="M140 185 H660 C740 185 740 360 660 360 H140" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M140 185 H660 C740 185 740 360 660 360 H400" fill="none" stroke="url(#road)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 360 H140" fill="none" stroke="#475569" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+
+  <g text-anchor="middle">
+    <!-- row 1 -->
+    <circle cx="140" cy="185" r="32" fill="#22d3ee"/>
+    <text x="140" y="194" font-size="24" font-weight="800" fill="#0b1224">1</text>
+    <text x="140" y="245" font-size="16" font-weight="700" fill="#fff">기초 개념</text>
+    <text x="140" y="266" font-size="12" fill="#94a3b8">용어 · 보안 3요소</text>
+
+    <circle cx="400" cy="185" r="32" fill="#38bdf8"/>
+    <text x="400" y="194" font-size="24" font-weight="800" fill="#0b1224">2</text>
+    <text x="400" y="245" font-size="16" font-weight="700" fill="#fff">5과목 학습</text>
+    <text x="400" y="266" font-size="12" fill="#94a3b8">과목별 핵심 이론</text>
+
+    <circle cx="660" cy="185" r="32" fill="#60a5fa"/>
+    <text x="660" y="194" font-size="24" font-weight="800" fill="#0b1224">3</text>
+    <text x="600" y="140" font-size="16" font-weight="700" fill="#fff">기출 문제풀이</text>
+
+    <!-- row 2 -->
+    <circle cx="660" cy="360" r="32" fill="#818cf8"/>
+    <text x="660" y="369" font-size="24" font-weight="800" fill="#0b1224">4</text>
+    <text x="600" y="420" font-size="16" font-weight="700" fill="#fff">필기 합격</text>
+    <text x="600" y="441" font-size="12" fill="#94a3b8">100문항 · 객관식</text>
+
+    <circle cx="400" cy="360" r="34" fill="#6366f1" stroke="#c7d2fe" stroke-width="4"/>
+    <text x="400" y="369" font-size="24" font-weight="800" fill="#fff">5</text>
+    <text x="400" y="420" font-size="16" font-weight="700" fill="#fff">실기 대비</text>
+    <text x="400" y="441" font-size="12" fill="#94a3b8">단답형 · 서술형 · 실무형</text>
+    <rect x="360" y="296" width="80" height="22" rx="11" fill="#fbbf24"/>
+    <text x="400" y="312" font-size="12" font-weight="800" fill="#0b1224">현재 단계</text>
+
+    <circle cx="140" cy="360" r="32" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+    <text x="140" y="370" font-size="24">🏆</text>
+    <text x="140" y="420" font-size="16" font-weight="700" fill="#cbd5e1">최종 합격</text>
+    <text x="140" y="441" font-size="12" fill="#64748b">자격증 취득</text>
+  </g>
+</svg>

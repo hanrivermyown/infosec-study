@@ -1,0 +1,37 @@
+/* 오락실: 네온 + 브라운관 */
+html,body{background:#12031f;color:#f5f3ff;font-family:'DungGeunMo','Galmuri11','Courier New','Malgun Gothic',monospace;line-height:1.6;min-height:100vh}
+body{background-image:linear-gradient(#ff2bd622 1px,transparent 1px),linear-gradient(90deg,#ff2bd622 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit}
+.marq{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 20px;background:#000;border-bottom:4px solid #ff2bd6;font-size:14px}
+.marq>a{color:#fde047;font-weight:900;text-decoration:none}
+.marq nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.marq button{font:inherit;font-size:13px;background:#ff2bd6;color:#fff;border:0;border-radius:99px;padding:4px 14px;cursor:pointer}
+.neon{text-align:center;color:#fff;text-shadow:0 0 8px #ff2bd6,0 0 22px #ff2bd6;letter-spacing:.18em;margin:22px 0 4px}
+h2,.sub{text-align:center}.sub{opacity:.75;margin-top:0}
+.cabs{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;padding:24px 14px 60px}
+.cab{width:170px;text-decoration:none;text-align:center;background:linear-gradient(#24103d,#160a28);border:4px solid var(--h);border-radius:22px 22px 8px 8px;padding:10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 18px color-mix(in srgb,var(--h) 45%,transparent);transition:transform .15s}
+.cab:hover{transform:translateY(-10px)}
+.title{background:var(--h);color:#12031f;font-weight:900;font-size:13px;padding:5px;border-radius:12px 12px 2px 2px}
+.scr{background:#000;height:96px;display:flex;flex-direction:column;justify-content:center;font-size:24px;border:6px solid #333;border-radius:10px;color:var(--h)}.scr b{font-size:11px;color:#fff}
+.stick{height:26px;background:radial-gradient(circle at 30% 50%,#ef4444 0 9px,transparent 10px),radial-gradient(circle at 62% 50%,#fde047 0 6px,transparent 7px),radial-gradient(circle at 80% 50%,#38bdf8 0 6px,transparent 7px)}
+.cab small{font-size:12px}
+.crt{max-width:720px;margin:24px auto 60px;background:#05010c;border:12px solid #3b2a55;border-radius:26px;padding:20px 24px 30px;text-align:center;box-shadow:inset 0 0 60px #000,0 12px 40px #000}
+.ab{font:inherit;display:inline-block;text-decoration:none;text-align:left;background:#2a1650;color:#fff;border:2px solid #a78bfa;border-radius:10px;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 #000}
+.ab:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ab em{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ff2bd6;margin-right:10px;font-size:13px}
+.ab.big{font-size:22px;padding:12px 30px;background:#be123c;border-color:#fff;margin:10px 0}
+.ab.good{background:#166534;border-color:#86efac}.ab.bad{background:#991b1b;border-color:#fca5a5}.ab.off{opacity:.4}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.hud{display:flex;justify-content:space-between;color:#fde047}.life{color:#fb7185;font-size:20px;min-width:3em;text-align:right}
+.time{height:10px;background:#2a1650;margin-top:8px}.time i{display:block;height:100%;background:linear-gradient(90deg,#f43f5e,#fde047);transition:width 1s linear}
+.q{font-size:20px;margin:16px 0}
+.pop{font-size:24px;font-weight:900;margin:12px 0 4px;min-height:1.6em}.pop.ok{color:#86efac}.pop.no{color:#fca5a5}
+.big-n{font-size:52px;color:#fde047;margin:8px 0}
+.guide{text-align:left;border:1px dashed #a78bfa;border-radius:8px;padding:8px 14px;margin-bottom:8px}.guide summary{cursor:pointer}.tip{color:#fde047;margin:6px 0}
+.cols{display:grid;grid-template-columns:1fr 1.7fr;gap:12px;margin-top:12px}.cols>div{display:flex;flex-direction:column;gap:8px}
+.card{font:inherit;font-size:13.5px;min-height:54px;background:#2a1650;color:#fff;border:2px solid #38bdf8;border-radius:8px;cursor:pointer;padding:6px 8px}
+.card.def{border-color:#fbbf24}.card.sel{background:#0369a1;border-color:#fff}.card.got{opacity:.25;cursor:default}
+.typer{display:flex;flex-direction:column;gap:12px;align-items:center}
+.typer input,.typer textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;background:#000;color:#86efac;border:2px solid #86efac;border-radius:8px;padding:10px;resize:vertical}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #3b2a55}
+@media (max-width:600px){.crt{margin:12px 8px 40px;border-width:6px;padding:14px 12px}.pad{grid-template-columns:1fr}.cab{width:145px}.cabs{gap:14px}.cols{grid-template-columns:1fr 1.4fr;gap:8px}}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "study-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/myhome/Desktop/정보보안기사 학습사이트/.claude/serve.js", "C:/Users/myhome/Desktop/정보보안기사 학습사이트", "5180"],
+      "port": 5180
+    }
+  ]
+}

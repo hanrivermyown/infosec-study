@@ -1,0 +1,38 @@
+/* 응급실: 흰 병동, 청록, 전광판 */
+html,body{background:#eef7f6;color:#12302e;font-family:'Pretendard','Malgun Gothic',sans-serif;line-height:1.65;min-height:100vh}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.er{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;background:#fff;padding:12px 22px;border-bottom:4px solid #14b8a6;font-size:14px}
+.er>a{font-weight:900;text-decoration:none;color:#0f766e;font-size:17px}
+.er nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.er button{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:4px 12px}
+.ward{max-width:760px;margin:0 auto;padding:20px 16px 70px}
+.ecg{width:100%;height:50px}.ecg polyline{fill:none;stroke:#14b8a6;stroke-width:3;stroke-dasharray:900;animation:beat 3s linear infinite}
+@keyframes beat{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+h1{text-align:center;margin:4px 0 16px}h2 small{font-size:14px;font-weight:400;opacity:.65}
+.board{background:#0b1f24;border-radius:14px;padding:8px;color:#e6fffb}
+.board .row{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 16px;border-bottom:1px solid #1d3b41;border-left:8px solid}
+.board .row:last-child{border-bottom:0}.board .row:hover{background:#12343a}
+.row.red{border-left-color:#ef4444}.row.yellow{border-left-color:#facc15}.row.green{border-left-color:#22c55e}
+.row i{font-style:normal;font-family:Consolas,monospace;color:#5eead4;width:3em}.row span{flex:1}.row b{display:block}.row small{opacity:.65;font-size:12px}.row em{font-style:normal;white-space:nowrap;font-family:Consolas,monospace}
+.row.red em{color:#fca5a5}.row.yellow em{color:#fde047}.row.green em{color:#86efac}
+details{background:#fff;border:1px solid #b7e1dc;border-radius:8px;padding:9px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}.tb{color:#0f766e}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.b{display:inline-block;text-decoration:none;background:#0f766e;color:#fff;border:2px solid #0f766e;border-radius:8px;padding:8px 18px;margin-top:6px}
+.b.line{background:#fff;color:#0f766e}
+.chart{background:#fff;border:1px solid #cbd5d1;border-top:22px solid #94a3b8;border-radius:10px;padding:16px 20px;box-shadow:0 8px 20px #0001}
+.tag{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.tag span{background:#e6fffb;border:1px solid #99f6e4;border-radius:99px;padding:1px 10px}
+label{display:block;font-size:11.5px;font-weight:800;color:#64748b;border-bottom:1px solid #e2e8f0;margin:14px 0 8px}
+.cc{font-size:17px;font-weight:700}
+.dx{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #cbd5d1;border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.dx i{width:16px;height:16px;border:2px solid #64748b;border-radius:3px;flex:none}
+.dx:hover:not(:disabled){background:#f0fdfa;border-color:#14b8a6}
+.dx.good{background:#dcfce7;border-color:#16a34a}.dx.good i{background:#16a34a;border-color:#16a34a}
+.dx.bad{background:#fee2e2;border-color:#dc2626}.dx.bad i{background:#dc2626;border-color:#dc2626}
+.rx{border-left:5px solid;border-radius:6px;padding:10px 14px;margin:12px 0}.rx.ok{border-color:#16a34a;background:#f0fdf4}.rx.no{border-color:#dc2626;background:#fef2f2}
+.alert{color:#b91c1c}
+.case{display:block;width:100%;text-align:left;background:#fff;border:2px solid #fca5a5;border-radius:10px;padding:12px 16px;margin-bottom:10px}.case small{display:block;opacity:.65}.case:hover{background:#fef2f2}
+.steps{display:flex;gap:6px}.steps i{flex:1;text-align:center;font-style:normal;font-size:12px;background:#e2e8f0;border-radius:6px;padding:4px}.steps i.now{background:#b91c1c;color:#fff}.steps i.done{background:#14b8a6;color:#fff}
+.big{font-size:30px;font-weight:900;color:#0f766e;margin:6px 0}
+form{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid #94a3b8;border-radius:8px;padding:10px 12px;resize:vertical}
+.vital{display:grid;grid-template-columns:8em 1fr 3.5em;gap:10px;align-items:center;margin:8px 0}.vital div{height:12px;background:#dbeeec;border-radius:99px;overflow:hidden}.vital i{display:block;height:100%;background:#14b8a6}.vital em{font-style:normal;text-align:right}

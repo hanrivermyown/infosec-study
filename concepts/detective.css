@@ -1,0 +1,84 @@
+/* 탐정사무소: 누아르. 비 내리는 밤, 봉투, 뒤집힌 단서 카드 */
+html,body{background:#17181a;color:#d9d3c5;font-family:'Nanum Myeongjo','Batang',serif;line-height:1.75}
+body{background-image:radial-gradient(ellipse at 50% -10%,#3b362b 0,#17181a 65%);min-height:100vh}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.door{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 28px;border-bottom:1px solid #4a463c}
+.door>a{text-decoration:none}.door b{display:block;font-size:20px;letter-spacing:.3em;color:#e8c77a}.door small{font-size:12px;opacity:.6}
+.door nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+.door nav button{background:none;color:#e8c77a;border:1px solid #e8c77a;padding:4px 14px}
+main{max-width:940px;margin:0 auto;padding:30px 20px 80px}
+.lobby{text-align:center;position:relative}
+.rain{position:fixed;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(105deg,transparent 0 22px,#aac 22px 23px,transparent 23px 47px);background-size:200px 200px;animation:rain .5s linear infinite}
+@keyframes rain{to{background-position:-54px 200px}}
+.open{font-style:italic;opacity:.7}
+.lobby h1{font-size:36px;line-height:1.35;margin:6px 0 34px;color:#f3ead3}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+.letter{position:relative;width:230px;height:190px;background:#cdbf9b;color:#2b2418;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;box-shadow:0 14px 26px #000a;transition:transform .2s;z-index:1}
+.letter::before{content:'';position:absolute;left:0;top:0;width:100%;height:68px;background:#bfae86;clip-path:polygon(0 0,100% 0,50% 100%)}
+.letter:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.seal{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#8c1c13;color:#f3d9b1;display:grid;place-items:center;font-weight:900;box-shadow:0 2px 6px #0008}
+.letter b{font-size:16px}.letter small{opacity:.7;font-size:12px}.letter em{font-style:normal;font-size:12px;border-top:1px solid #0003;margin-top:6px}
+.how{margin-top:36px;font-size:14px;opacity:.7}
+.crumb{font-size:13px;opacity:.7;margin:0}
+.desk h2{font-size:30px;color:#e8c77a;margin:6px 0}
+.brief{border-left:3px solid #8c1c13;padding-left:14px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.tools button,.paper>button:not(.x):not(.ans),.memo button{background:#e8c77a;color:#2b2418;border:0;padding:8px 18px;font-weight:800}
+.clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.clue{min-height:150px;padding:12px 14px;text-align:center;border:1px solid #6b634f;background:repeating-linear-gradient(45deg,#24231f 0 8px,#2a2924 8px 16px);color:#d9d3c5;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+button.clue:hover{border-color:#e8c77a;transform:translateY(-4px)}
+.clue i{font-style:normal;font-size:12px;letter-spacing:.2em;opacity:.7}.clue span{font-size:46px;color:#e8c77a;line-height:1}.clue small{font-size:12px;opacity:.7}
+.clue.found{background:#efe6cc;color:#2b2418;border:0;justify-content:flex-start;gap:8px;transform:rotate(-1deg);animation:flip .5s}
+.clue.found:nth-child(even){transform:rotate(1.2deg)}
+.clue.found p{margin:0;font-size:14px;text-align:left}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.desk h3{margin:34px 0 12px;color:#e8c77a}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sus{text-align:center;border:1px solid #4a463c;padding:16px 10px;background:#1f1f1d}
+.sus b,.sus small{display:block}.sus small{opacity:.65;font-size:12.5px;min-height:44px}
+.face{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#000 0 14px,transparent 15px),radial-gradient(ellipse at 50% 100%,#000 0 24px,transparent 25px),#8a8170}
+.face.f1{background-color:#76806f}.face.f2{background-color:#7a7385}
+.sus button{width:100%;background:#8c1c13;color:#fff;border:0;padding:7px}
+.sus button:disabled{background:#3a3934;color:#8a857a;cursor:not-allowed;font-size:12px}
+.sus.guilty{border:2px solid #c0392b;box-shadow:0 0 24px #c0392b55;position:relative}
+.sus.guilty::after{content:'범 인';position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-14deg);border:4px solid #e74c3c;color:#e74c3c;font-weight:900;font-size:26px;padding:0 10px}
+.verdict{margin:22px 0;padding:16px 20px;border:1px solid #c0392b;background:#2a1a18}
+.verdict.ok{border-color:#e8c77a;background:#26221a}.verdict b{font-size:19px}
+.link{background:none;border:0;color:#d9d3c5;opacity:.6;text-decoration:underline;padding:0}
+.modal{position:fixed;inset:0;z-index:40;background:#000c;display:grid;place-items:center;padding:16px;overflow:auto}
+.paper{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#efe6cc;color:#2b2418;padding:26px 28px;box-shadow:0 20px 50px #000}
+.paper i{font-style:normal;font-size:12px;letter-spacing:.15em;opacity:.7}
+.paper .q{font-weight:800;font-size:17px}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:18px;color:#2b2418}
+.ans{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #8a7d5c;padding:9px 4px;color:#2b2418}
+.ans:hover:not(:disabled){background:#e3d5ac}
+.ans.right{background:#cfe3c0;font-weight:800}.ans.wrong{text-decoration:line-through #8c1c13 3px}
+.memo{margin-top:16px;padding:12px 14px;border:1px solid #8a7d5c}.memo.no b{color:#8c1c13}.memo.ok b{color:#2e5a1c}
+.got{background:#2b2418;color:#efe6cc;padding:8px 12px}
+.book h4{margin:16px 0 0}.book ul{margin:4px 0;padding-left:18px;font-size:14px}.hand{margin:0;color:#1d3f7a;font-style:italic}
+.coldf{background:#efe6cc;color:#2b2418;padding:12px 16px;margin-bottom:10px}.coldf summary{cursor:pointer;font-weight:800}
+.namecard{width:min(360px,100%);margin:10px auto 26px;background:#f3ecd8;color:#2b2418;padding:24px;box-shadow:0 14px 30px #000a;text-align:center;transform:rotate(-1.5deg)}
+.namecard b{display:block;font-size:30px;margin:6px 0}.namecard span{display:block;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #4a463c;padding:8px;text-align:left;font-size:14px}
+@media (max-width:640px){
+  .lobby h1{font-size:26px}
+  .letter{width:100%;max-width:300px}
+  .suspects{grid-template-columns:1fr}.sus small{min-height:0}
+  .clues{grid-template-columns:repeat(2,1fr)}
+}
+
+.vaultlink{display:flex;flex-direction:column;align-items:center;gap:4px;margin:40px auto 0;width:min(340px,100%);padding:18px;border:2px solid #8a8170;background:#222321;text-decoration:none;position:relative;z-index:1}
+.vaultlink:hover{border-color:#e8c77a}.vaultlink small{opacity:.7;font-size:12px}
+.dial{width:54px;height:54px;border-radius:50%;border:6px double #e8c77a;background:radial-gradient(circle,#e8c77a 0 6px,transparent 7px)}
+.tools button.dim{background:#3a3934;color:#d9d3c5}
+.letterline{font-size:19px;color:#f3ead3;border:1px dashed #6b634f;padding:12px 16px;text-align:center}.blur{opacity:.3}
+.drawers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.drawer{background:linear-gradient(#4a3f2c,#2f281c);color:#d9d3c5;border:1px solid #6b5a3a;padding:16px 4px;box-shadow:inset 0 -6px 0 #0005}
+.drawer.open{background:#efe6cc;color:#2b2418}.drawer.sel{outline:3px solid #e8c77a}
+.lockcard{background:#1f1f1d;border:1px solid #4a463c;padding:18px 20px}.lockcard i{font-style:normal;color:#e8c77a;font-size:13px}
+.lockcard form{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lockcard input,.lockcard textarea{width:100%;box-sizing:border-box;font:inherit;background:#efe6cc;color:#2b2418;border:0;padding:10px 12px;resize:vertical}
+.lockcard form button{background:#e8c77a;color:#2b2418;border:0;padding:8px 22px;font-weight:800}
+.lockcard .memo.ok b{color:#9bd67f}.lockcard .memo.no b{color:#ff8b7a}
+@media (max-width:640px){.drawers{grid-template-columns:repeat(2,1fr)}}

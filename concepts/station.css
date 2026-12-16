@@ -1,0 +1,47 @@
+/* 우주정거장: 검은 우주 + 청록 콘솔 */
+html,body{background:#030914;color:#cfeefa;font-family:'Segoe UI','Malgun Gothic',sans-serif;line-height:1.65;min-height:100vh}
+body{background-image:radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,#9ad 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 80%,#fff 50%,transparent 51%);background-size:180px 180px,240px 240px,310px 310px}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 22px;border-bottom:1px solid #155e75;background:#04101fd9;font-size:14px}
+.top>a{font-weight:800;color:#22d3ee;text-decoration:none;letter-spacing:.12em}
+.top nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.top button{font:inherit;font-size:13px;background:none;color:#22d3ee;border:1px solid #22d3ee;border-radius:99px;padding:3px 12px;cursor:pointer}
+.orbit{position:relative;width:min(640px,96vw);aspect-ratio:1;margin:20px auto 0}
+.ring{position:absolute;inset:14%;border:2px dashed #155e75;border-radius:50%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(#0e3a50,#04101f);border:2px solid #22d3ee;box-shadow:0 0 40px #22d3ee44;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.core b{font-size:clamp(28px,7vw,48px);line-height:1.1;color:#fff}.core small,.core span{font-size:12px;opacity:.7}
+.mod{position:absolute;width:29%;text-align:center;text-decoration:none;background:#071a2e;border:1px solid #f87171;border-radius:14px;padding:10px 4px;transform:translate(-50%,-50%);transition:box-shadow .2s}
+.mod:hover{box-shadow:0 0 22px #22d3ee}
+.mod b,.mod small{display:block}.mod b{font-size:14px}.mod small{font-size:11px;opacity:.75}
+.mod i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f87171;animation:blink 1s steps(2) infinite}
+.mod.warn{border-color:#fbbf24}.mod.warn i{background:#fbbf24}
+.mod.safe{border-color:#34d399}.mod.safe i{background:#34d399;animation:none}
+@keyframes blink{50%{opacity:.2}}
+.m1{left:50%;top:13%}.m2{left:85%;top:39%}.m3{left:72%;top:82%}.m4{left:28%;top:82%}.m5{left:15%;top:39%}
+.hint{text-align:center;opacity:.7;font-size:13px}
+.console{max-width:780px;margin:0 auto;padding:24px 16px 70px}
+.ptitle{border-left:4px solid #22d3ee;padding-left:12px;margin-bottom:16px}.ptitle h2{margin:0;letter-spacing:.06em}.ptitle small{opacity:.7}
+.say{background:#0b2238;border-radius:12px;padding:12px 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cb{font:inherit;text-align:left;text-decoration:none;display:inline-block;background:#08243a;color:#cfeefa;border:1px solid #0e7490;border-radius:6px;padding:9px 16px;cursor:pointer}
+.cb:hover:not(:disabled){background:#0e3a55;border-color:#22d3ee}
+.cb.red{background:#4c0f14;border-color:#f87171}
+.cb.good{background:#064e3b;border-color:#34d399}.cb.bad{background:#5f1318;border-color:#f87171}
+.cb em{font-style:normal;font-size:11px;color:#22d3ee;margin-right:10px}
+.switches{display:grid;gap:8px}
+.alarm{border:2px solid #f87171;border-radius:10px;padding:6px 18px;background:#2a0a10;animation:siren 1.4s ease-in-out infinite;font-size:17px}
+.alarm.off{animation:none;border-color:#34d399;background:#05251c}.alarm.bad{animation:none}
+.alarm+.switches{margin-top:14px}
+@keyframes siren{50%{box-shadow:0 0 26px #f8717188}}
+.report{margin-top:14px;border-top:1px solid #155e75;padding-top:12px}.report .cb{margin-top:10px}
+.scope{border:1px solid #155e75;border-radius:8px;overflow:hidden;background:#010a06}
+.fname{font-size:12px;background:#08243a;padding:3px 12px}
+.scope pre{margin:0;padding:12px;color:#6ee7a8;font-family:'D2Coding',Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all}
+.manual{border:1px solid #155e75;border-radius:8px;padding:9px 14px;margin-bottom:8px;background:#061526}
+.manual summary{cursor:pointer;font-weight:700}.note{color:#67e8f9}
+.tx{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tx input,.tx textarea{width:100%;box-sizing:border-box;font:inherit;background:#010a06;color:#6ee7a8;border:1px solid #0e7490;border-radius:6px;padding:10px 12px;resize:vertical}
+.gauge{display:grid;grid-template-columns:9em 1fr 3em;gap:10px;align-items:center;margin:8px 0}
+.gauge div{height:12px;background:#08243a;border-radius:99px;overflow:hidden}.gauge i{display:block;height:100%;background:#22d3ee}.gauge em{font-style:normal;text-align:right}
+@media (max-width:520px){.mod{width:33%}.mod small{font-size:10px}.mod b{font-size:12px}}

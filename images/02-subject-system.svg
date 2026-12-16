@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#16213d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)"/>
+  <circle cx="590" cy="240" r="210" fill="url(#glow)"/>
+
+  <rect x="60" y="70" width="130" height="30" rx="15" fill="#22d3ee" fill-opacity="0.15"/>
+  <text x="125" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#22d3ee" letter-spacing="2">SUBJECT 01</text>
+  <text x="60" y="170" font-size="46" font-weight="800" fill="#ffffff">시스템 보안</text>
+  <text x="60" y="210" font-size="17" fill="#94a3b8">운영체제 보안 · 계정/권한 · 로그 관리</text>
+
+  <g font-size="14" font-weight="600" fill="#e2e8f0">
+    <rect x="60" y="245" width="82" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="101" y="266" text-anchor="middle">Unix/Linux</text>
+    <rect x="150" y="245" width="72" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="186" y="266" text-anchor="middle">Windows</text>
+    <rect x="230" y="245" width="82" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="271" y="266" text-anchor="middle">접근 권한</text>
+    <rect x="60" y="285" width="82" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="101" y="306" text-anchor="middle">악성코드</text>
+    <rect x="150" y="285" width="96" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="198" y="306" text-anchor="middle">로그 분석</text>
+  </g>
+  <text x="60" y="430" font-size="15" fill="#64748b">필기 20문항 · 과목별 40점 이상</text>
+
+  <!-- monitor -->
+  <rect x="440" y="110" width="300" height="200" rx="14" fill="#1e293b" stroke="#22d3ee" stroke-width="3"/>
+  <rect x="456" y="126" width="268" height="168" rx="6" fill="#020617"/>
+  <g font-family="Consolas,monospace" font-size="13">
+    <text x="468" y="152" fill="#22d3ee">$ <tspan fill="#e2e8f0">ls -l /etc/shadow</tspan></text>
+    <text x="468" y="174" fill="#64748b">-r-------- 1 root root</text>
+    <text x="468" y="200" fill="#22d3ee">$ <tspan fill="#e2e8f0">last -f /var/log/wtmp</tspan></text>
+    <text x="468" y="222" fill="#64748b">root  pts/0  10.0.0.7</text>
+    <text x="468" y="248" fill="#22d3ee"># <tspan fill="#e2e8f0">passwd -l guest</tspan></text>
+    <text x="468" y="270" fill="#10b981">Locking password ... OK</text>
+  </g>
+  <path d="M570 310 L560 350 H620 L610 310 Z" fill="#334155"/>
+  <rect x="530" y="348" width="120" height="10" rx="5" fill="#334155"/>
+
+  <!-- gear badge -->
+  <circle cx="735" cy="320" r="38" fill="#22d3ee"/>
+  <circle cx="735" cy="320" r="14" fill="none" stroke="#0b1224" stroke-width="7"/>
+  <g stroke="#0b1224" stroke-width="7" stroke-linecap="round">
+    <line x1="735" y1="294" x2="735" y2="300"/>
+    <line x1="735" y1="340" x2="735" y2="346"/>
+    <line x1="709" y1="320" x2="715" y2="320"/>
+    <line x1="755" y1="320" x2="761" y2="320"/>
+  </g>
+</svg>

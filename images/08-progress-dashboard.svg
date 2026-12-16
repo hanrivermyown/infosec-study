@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#16213d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)"/>
+
+  <text x="48" y="62" font-size="24" font-weight="800" fill="#ffffff">나의 학습 현황</text>
+  <text x="752" y="62" text-anchor="end" font-size="14" fill="#64748b">필기 시험까지 D-38</text>
+
+  <!-- donut -->
+  <rect x="40" y="90" width="250" height="290" rx="16" fill="#111a30" stroke="#1e293b"/>
+  <text x="165" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#94a3b8">전체 진도율</text>
+  <circle cx="165" cy="245" r="82" fill="none" stroke="#1e293b" stroke-width="22"/>
+  <circle cx="165" cy="245" r="82" fill="none" stroke="#22d3ee" stroke-width="22" stroke-linecap="round" stroke-dasharray="350.4 515.2" transform="rotate(-90 165 245)"/>
+  <text x="165" y="255" text-anchor="middle" font-size="38" font-weight="800" fill="#ffffff">68%</text>
+  <text x="165" y="356" text-anchor="middle" font-size="13" fill="#64748b">412 / 600 개념 완료</text>
+
+  <!-- bars -->
+  <rect x="310" y="90" width="450" height="290" rx="16" fill="#111a30" stroke="#1e293b"/>
+  <text x="334" y="124" font-size="15" font-weight="700" fill="#94a3b8">과목별 정답률</text>
+  <g font-size="14">
+    <text x="334" y="168" fill="#e2e8f0">시스템 보안</text>
+    <rect x="474" y="156" width="220" height="14" rx="7" fill="#1e293b"/>
+    <rect x="474" y="156" width="180" height="14" rx="7" fill="#22d3ee"/>
+    <text x="740" y="168" text-anchor="end" font-weight="700" fill="#fff">82%</text>
+
+    <text x="334" y="214" fill="#e2e8f0">네트워크 보안</text>
+    <rect x="474" y="202" width="220" height="14" rx="7" fill="#1e293b"/>
+    <rect x="474" y="202" width="163" height="14" rx="7" fill="#818cf8"/>
+    <text x="740" y="214" text-anchor="end" font-weight="700" fill="#fff">74%</text>
+
+    <text x="334" y="260" fill="#e2e8f0">애플리케이션 보안</text>
+    <rect x="474" y="248" width="220" height="14" rx="7" fill="#1e293b"/>
+    <rect x="474" y="248" width="134" height="14" rx="7" fill="#f87171"/>
+    <text x="740" y="260" text-anchor="end" font-weight="700" fill="#fff">61%</text>
+
+    <text x="334" y="306" fill="#e2e8f0">정보보안 일반</text>
+    <rect x="474" y="294" width="220" height="14" rx="7" fill="#1e293b"/>
+    <rect x="474" y="294" width="154" height="14" rx="7" fill="#fbbf24"/>
+    <text x="740" y="306" text-anchor="end" font-weight="700" fill="#fff">70%</text>
+
+    <text x="334" y="352" fill="#e2e8f0">관리 및 법규</text>
+    <rect x="474" y="340" width="220" height="14" rx="7" fill="#1e293b"/>
+    <rect x="474" y="340" width="117" height="14" rx="7" fill="#34d399"/>
+    <text x="740" y="352" text-anchor="end" font-weight="700" fill="#f87171">53%</text>
+  </g>
+
+  <!-- stat tiles -->
+  <g>
+    <rect x="40" y="398" width="230" height="70" rx="14" fill="#111a30" stroke="#1e293b"/>
+    <text x="62" y="426" font-size="13" fill="#94a3b8">연속 학습</text>
+    <text x="62" y="455" font-size="22" font-weight="800" fill="#fbbf24">12일 🔥</text>
+
+    <rect x="285" y="398" width="230" height="70" rx="14" fill="#111a30" stroke="#1e293b"/>
+    <text x="307" y="426" font-size="13" fill="#94a3b8">푼 문제 수</text>
+    <text x="307" y="455" font-size="22" font-weight="800" fill="#ffffff">1,284문제</text>
+
+    <rect x="530" y="398" width="230" height="70" rx="14" fill="#111a30" stroke="#1e293b"/>
+    <text x="552" y="426" font-size="13" fill="#94a3b8">평균 정답률</text>
+    <text x="552" y="455" font-size="22" font-weight="800" fill="#34d399">71.6%</text>
+  </g>
+</svg>

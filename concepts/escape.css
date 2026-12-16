@@ -1,0 +1,41 @@
+/* 방탈출: 어두운 방, 문 다섯 개, 황동 자물쇠 */
+html,body{background:#0d0b12;color:#ece6f5;font-family:'Segoe UI','Malgun Gothic',sans-serif;line-height:1.65;min-height:100vh}
+body{background-image:radial-gradient(circle at 50% 0,#3b2a5c 0,transparent 55%)}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.sign{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 22px;border-bottom:2px solid #9333ea;font-size:14px}
+.sign>a{font-weight:900;letter-spacing:.14em;text-decoration:none;color:#d8b4fe}
+.sign nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sign button{font-size:13px;background:none;color:#d8b4fe;border:1px solid #d8b4fe;border-radius:4px;padding:3px 10px}
+.hallway{text-align:center;padding:30px 14px 60px}
+.hallway h1{font-size:34px;margin:0}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:30px}
+.door{width:160px;height:280px;text-decoration:none;background:linear-gradient(90deg,#4a2c17,#6b4423 50%,#4a2c17);border:8px solid #2a1a0e;border-bottom:0;border-radius:80px 80px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px;position:relative;box-shadow:0 14px 30px #000;transition:transform .2s}
+.door:hover{transform:translateY(-8px)}
+.door::after{content:'';position:absolute;right:14px;top:55%;width:14px;height:14px;border-radius:50%;background:#d4a43a}
+.door .num{font-size:34px;font-weight:900;color:#f5d27a}.door small{font-size:12px;opacity:.75}.door em{font-style:normal;background:#0008;border-radius:99px;padding:2px 10px;font-size:13px}
+.door.open{background:linear-gradient(#fff7c2,#f5d27a);color:#3a2a08}.door.open .num{color:#3a2a08}
+.roomw{max-width:780px;margin:0 auto;padding:22px 16px 70px;text-align:center}
+.crumb{text-align:left;font-size:13px;opacity:.75;margin:0}
+.pad{display:inline-flex;flex-direction:column;background:#06120a;border:3px solid #555;border-radius:10px;padding:8px 26px;margin-bottom:16px}.pad span{font-size:11px;opacity:.7}.pad b{font-family:Consolas,monospace;font-size:28px;color:#4ade80;letter-spacing:.1em}
+.locks{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.lock{width:150px;min-height:120px;background:linear-gradient(#b8892f,#7a5a1c);color:#1d1505;border:0;border-radius:14px;box-shadow:inset 0 0 0 3px #e9c46a,0 6px 12px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.lock span{font-size:30px;font-weight:900;background:#1d1505;color:#f5d27a;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.lock small{font-size:11.5px;line-height:1.4;font-weight:700}
+.lock.open{background:linear-gradient(#a7f3d0,#4ade80);box-shadow:0 0 18px #4ade8088}.lock.sel{outline:3px solid #d8b4fe;outline-offset:3px}
+.panel{margin:20px 0;background:#1a1526;border:1px solid #9333ea;border-radius:12px;padding:16px}
+.q{font-size:17px;font-weight:700}
+.keys{display:grid;gap:8px}
+.key{text-align:left;background:#2a2340;color:#ece6f5;border:1px solid #6d5a93;border-radius:8px;padding:10px 14px}
+.key:hover:not(:disabled){border-color:#d8b4fe}.key.good{background:#14532d;border-color:#4ade80}.key.bad{background:#7f1d1d;border-color:#f87171}
+.click{color:#86efac;font-weight:700}.buzz{color:#fca5a5;font-weight:700}
+.btn{display:inline-block;text-decoration:none;background:#9333ea;color:#fff;border:0;border-radius:8px;padding:9px 22px;margin-top:8px}
+.escaped{background:#14532d;border-radius:10px;padding:12px;margin-bottom:16px;font-weight:800}
+.memo{text-align:left;background:#efe6cc;color:#2b2418;border-radius:6px;padding:10px 16px;margin:12px 0}.memo summary{cursor:pointer;font-weight:800}.memo h4{margin:12px 0 0}.memo ul{margin:4px 0;padding-left:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tab{background:#2a2340;color:#ece6f5;border:1px solid #6d5a93;border-radius:6px;padding:6px 14px}.tab.on{background:#9333ea}
+.crt{background:#031207;color:#86efac;border:10px solid #2b2b33;border-radius:16px;padding:14px 18px 22px;text-align:left;font-size:17px;background-image:repeating-linear-gradient(transparent 0 2px,#0005 2px 4px)}.crt i{font-style:normal;font-size:12px;color:#f87171}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ox .key{text-align:center;font-size:22px;font-weight:900}
+form{display:flex;flex-direction:column;gap:10px;align-items:center}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;background:#06120a;color:#4ade80;border:2px solid #555;border-radius:8px;padding:10px 12px;text-align:center;resize:vertical}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}td{padding:8px;border-bottom:1px solid #3b2a5c}
+@media (max-width:560px){.door{width:42%;height:220px}.lock{width:44%}}

@@ -1,0 +1,72 @@
+/* 던전: 돌벽 + 픽셀 + RPG 대화창 */
+html,body{background:#14111c;color:#e9e4f5;font-family:'Galmuri11','DungGeunMo','D2Coding','Malgun Gothic',monospace;line-height:1.65}
+body{background-image:linear-gradient(#0008,#0008),repeating-linear-gradient(0deg,transparent 0 38px,#2b2538 38px 40px),repeating-linear-gradient(90deg,#1b1726 0 78px,#2b2538 78px 80px);min-height:100vh}
+a{color:inherit}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 20px;background:#000;border-bottom:4px solid #6b5b95;font-size:14px}
+.hud>a{font-weight:900;text-decoration:none;color:#fbbf24}
+.hud nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hud button{font:inherit;font-size:13px;background:#6b5b95;color:#fff;border:2px solid #fff;padding:3px 10px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:24px 16px 70px}
+h1,h2{text-align:center;color:#fbbf24;text-shadow:3px 3px 0 #7c2d12;letter-spacing:.12em;margin:8px 0}
+.tower>p{text-align:center;color:#bfb6d6}
+.spr{width:64px;height:52px;flex:none}
+.roof{margin:14px auto 0;width:60%;text-align:center;background:#fbbf24;color:#3b2a00;font-weight:900;padding:6px;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.floor{display:flex;align-items:center;gap:14px;text-decoration:none;background:#3a3350;border:4px solid #000;border-bottom-width:8px;margin-top:6px;padding:10px 16px}
+.floor:hover{background:#4c4368;transform:translateX(6px)}
+.floor>b{font-size:24px;color:#fbbf24;width:40px}
+.floor div{flex:1;min-width:0}.floor strong{display:block;font-size:17px}.floor small{color:#b4a9d1}
+.floor em{font-style:normal;font-size:12px;background:#000;padding:3px 8px;white-space:nowrap}
+.floor.clear{background:#243b2f}.floor.clear em{background:#16a34a}
+.gate{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-top:20px}
+.btn{font:inherit;font-weight:900;display:inline-block;text-decoration:none;background:#b91c1c;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #000,0 6px 0 3px #000;padding:10px 22px;cursor:pointer;margin:8px 0}
+.btn:hover{background:#dc2626;transform:translateY(2px)}
+.btn.ghost{background:transparent}
+.crumb{font-size:13px;color:#b4a9d1;margin:0 0 8px}
+.hall{text-align:center}
+.boss-preview .spr{width:150px;height:120px;animation:idle 1.4s steps(2) infinite}
+@keyframes idle{50%{transform:translateY(-6px)}}
+.stones{margin:14px 0;text-align:left}
+.stone{background:#57534e;border:3px solid #000;box-shadow:inset 0 0 0 3px #78716c;padding:10px 16px;margin:0 0 10px;text-align:left}
+.stone summary{cursor:pointer;font-weight:900}
+.rune{color:#fde68a;margin:8px 0 4px}
+.stone ul{margin:4px 0;padding-left:20px}
+.arena{display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(#2a2140 0 70%,#44403c 70%);border:4px solid #000;box-shadow:inset 0 0 0 3px #6b5b95;padding:14px 24px;min-height:210px}
+.side{text-align:center;width:190px;max-width:45%}
+.side b{display:block;font-size:13px}
+.boss .spr{width:130px;height:104px;animation:idle 1.2s steps(2) infinite}
+.hero .spr{width:80px;height:64px}
+.hpbar{height:12px;background:#000;border:2px solid #fff;margin:4px 0 10px}
+.hpbar i{display:block;height:100%;background:#ef4444;transition:width .4s}
+.hearts i{font-style:normal;color:#ef4444;font-size:22px}.hearts i.off{color:#44403c}
+.fx-hit .boss .spr{animation:hit .5s steps(6)}
+.fx-hurt .hero{animation:hit .5s steps(6)}
+.fx-hurt{box-shadow:inset 0 0 0 6px #b91c1c}
+@keyframes hit{0%,40%,80%{transform:translateX(-10px);filter:brightness(3)}20%,60%{transform:translateX(10px)}}
+.dialog{background:#0b0a12;border:3px solid #fff;box-shadow:0 0 0 3px #000;border-radius:6px;padding:10px 16px;margin:14px 3px}
+.dialog small{color:#a78bfa}.dialog p{margin:4px 0}
+.cmds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmd{font:inherit;text-align:left;background:#1e1b4b;color:#fff;border:3px solid #818cf8;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.cmd i{font-style:normal}
+.cmd:hover:not(:disabled){background:#3730a3;border-color:#fff}
+.cmd.right{background:#14532d;border-color:#4ade80}.cmd.wrong{background:#7f1d1d;border-color:#f87171}.cmd.faded{opacity:.45}
+.hit{color:#4ade80;font-weight:900}.hurt{color:#f87171;font-weight:900}
+.end .spr{width:160px;height:128px;margin:10px auto;display:block}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.sheet{background:#0b0a12;border:3px solid #fff;padding:18px;margin:12px 0}
+.stat{display:grid;grid-template-columns:11em 1fr 3em;gap:8px;align-items:center;text-align:left;margin:6px 0;font-size:14px}
+.stat div{display:flex;gap:3px}.stat div i{flex:1;height:14px;background:#312e81}.stat div i.on{background:#fbbf24}
+.stat em{font-style:normal;text-align:right}
+@media (max-width:620px){
+  .cmds{grid-template-columns:1fr}
+  .floor{gap:8px;padding:8px}.floor .spr{width:40px;height:32px}.floor>b{font-size:18px;width:30px}
+  .arena{padding:10px}
+  .boss .spr{width:96px;height:77px}
+  .stat{grid-template-columns:1fr 2.5em}.stat div{grid-column:1/-1;order:3}
+}
+
+.floor.basement,.floor.tome{background:#2a1f3d}
+.floor.tome{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.chant{display:flex;flex-direction:column;gap:6px;align-items:center}
+.chant input,.chant textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:#0b0a12;color:#c4b5fd;border:3px solid #818cf8;padding:10px 12px;text-align:center;resize:vertical}
+.hpbar.mana i{background:#a78bfa}
+.btn.small{font-size:12px;padding:3px 10px;margin:0 8px 0 0}

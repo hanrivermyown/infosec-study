@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="1" stop-color="#16213d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ef4444" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)"/>
+  <circle cx="600" cy="250" r="210" fill="url(#glow)"/>
+
+  <rect x="60" y="70" width="130" height="30" rx="15" fill="#f87171" fill-opacity="0.18"/>
+  <text x="125" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#fca5a5" letter-spacing="2">SUBJECT 03</text>
+  <text x="60" y="160" font-size="46" font-weight="800" fill="#ffffff">애플리케이션</text>
+  <text x="60" y="214" font-size="46" font-weight="800" fill="#ffffff">보안</text>
+  <text x="60" y="250" font-size="17" fill="#94a3b8">웹 취약점 · 시큐어 코딩 · DB 보안</text>
+
+  <g font-size="14" font-weight="600" fill="#e2e8f0">
+    <rect x="60" y="280" width="62" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="91" y="301" text-anchor="middle">SQLi</text>
+    <rect x="130" y="280" width="56" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="158" y="301" text-anchor="middle">XSS</text>
+    <rect x="194" y="280" width="64" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="226" y="301" text-anchor="middle">CSRF</text>
+    <rect x="60" y="320" width="120" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="120" y="341" text-anchor="middle">OWASP Top 10</text>
+    <rect x="188" y="320" width="90" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="233" y="341" text-anchor="middle">전자서명</text>
+  </g>
+  <text x="60" y="430" font-size="15" fill="#64748b">필기 20문항 · 과목별 40점 이상</text>
+
+  <!-- browser -->
+  <rect x="420" y="100" width="340" height="270" rx="14" fill="#f8fafc"/>
+  <path d="M420 114 a14 14 0 0 1 14 -14 H746 a14 14 0 0 1 14 14 V140 H420 Z" fill="#e2e8f0"/>
+  <circle cx="442" cy="120" r="6" fill="#ef4444"/>
+  <circle cx="462" cy="120" r="6" fill="#f59e0b"/>
+  <circle cx="482" cy="120" r="6" fill="#10b981"/>
+  <rect x="500" y="110" width="240" height="20" rx="10" fill="#ffffff"/>
+  <text x="512" y="124" font-size="11" fill="#64748b" font-family="Consolas,monospace">https://shop.example/login</text>
+
+  <text x="450" y="178" font-size="18" font-weight="800" fill="#0f172a">로그인</text>
+  <text x="450" y="205" font-size="12" fill="#64748b">아이디</text>
+  <rect x="450" y="212" width="280" height="36" rx="8" fill="#fff" stroke="#ef4444" stroke-width="2"/>
+  <text x="462" y="235" font-size="14" fill="#dc2626" font-family="Consolas,monospace">admin' OR '1'='1' --</text>
+  <text x="450" y="270" font-size="12" fill="#64748b">비밀번호</text>
+  <rect x="450" y="277" width="280" height="36" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="462" y="300" font-size="14" fill="#94a3b8">••••••••</text>
+  <rect x="450" y="324" width="280" height="32" rx="8" fill="#0f172a"/>
+  <text x="590" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">로그인</text>
+
+  <!-- bug -->
+  <g transform="translate(735 375)">
+    <circle r="44" fill="#ef4444"/>
+    <ellipse cx="0" cy="6" rx="16" ry="20" fill="#fff"/>
+    <circle cx="0" cy="-18" r="10" fill="#fff"/>
+    <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <line x1="-16" y1="0" x2="-28" y2="-8"/>
+      <line x1="16" y1="0" x2="28" y2="-8"/>
+      <line x1="-16" y1="12" x2="-28" y2="18"/>
+      <line x1="16" y1="12" x2="28" y2="18"/>
+    </g>
+    <line x1="0" y1="-12" x2="0" y2="24" stroke="#ef4444" stroke-width="3"/>
+  </g>
+  <rect x="480" y="395" width="170" height="34" rx="17" fill="#7f1d1d"/>
+  <text x="565" y="417" text-anchor="middle" font-size="14" font-weight="700" fill="#fecaca">SQL Injection 탐지</text>
+</svg>
