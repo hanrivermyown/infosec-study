@@ -88,8 +88,8 @@
     });
     r.addEventListener('submit', function (e) {
       e.preventDefault(); var v = e.target.elements.ans.value;
-      if (e.target.dataset.f === 'cmd') { if (M.res || !v.trim()) return; var q = M.pool[M.i]; M.text = v; M.res = Core.grade(q, v); Core.record(q.id, M.res.ok); if (M.res.ok) M.hits++; machine(); }
-      else if (dr && dr.check(v)) radio();
+      if (e.target.dataset.f === 'cmd') { if (M.res || !v.trim()) return; var q = M.pool[M.i]; M.text = v; Core.judge(q, v, function (res) { if (M.res || M.pool[M.i] !== q) return; M.res = res; Core.record(q.id, res.ok); if (res.ok) M.hits++; machine(); }); }
+      else if (dr) dr.check(v, function () { radio(); });
     });
     var t = Core.params.get('t'), s = +Core.params.get('s');
     if (t === 'cmd') newMachine(); else if (t === 'radio') radioMenu(); else if (t === 'notebook') notebook(); else if (t === 'rank') record(); else prep(s >= 1 && s <= 5 ? s : 1);

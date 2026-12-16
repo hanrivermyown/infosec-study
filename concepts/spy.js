@@ -79,7 +79,7 @@
     r.addEventListener('submit', function (e) {
       e.preventDefault(); var v = e.target.elements.ans.value;
       if (e.target.dataset.f === 'calc') { if (C.done || !v.trim()) return; C.done = true; C.text = v; C.ok = CALC.check(C.item, v); C.n++; if (C.ok) C.hits++; calc(); }
-      else if (dr && dr.check(v)) vet();
+      else if (dr) dr.check(v, function () { vet(); });
     });
     var t = Core.params.get('t'), s = +Core.params.get('s');
     if (t === 'calc') calcMenu(); else if (t === 'vet') vetMenu(); else if (t === 'notebook') notebook(); else if (t === 'rank') record(); else op(s >= 1 && s <= 5 ? s : 1);

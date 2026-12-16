@@ -81,7 +81,7 @@
       else if (b.hasAttribute('data-dnext')) { dr.next(); verbal(); }
       else if (b.hasAttribute('data-reset')) { if (confirm('기록을 모두 지울까요?')) { Core.reset(); review(); } }
     });
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr && dr.check(e.target.elements.ans.value)) verbal(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr) dr.check(e.target.elements.ans.value, function () { verbal(); }); });
     var t = Core.params.get('t'), s = +Core.params.get('s');
     if (t === 'code') codeMenu(); else if (t === 'verbal') verbalMenu(); else if (t === 'notebook') revisit(); else if (t === 'rank') review(); else dept(s >= 1 && s <= 5 ? s : 1);
   }

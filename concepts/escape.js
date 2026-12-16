@@ -72,7 +72,7 @@
     root = r;
     r.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-      if (d.lock != null) { sel = +d.lock; ss = Core.session(room, QX); ss.i = sel; view(); var p = root.querySelector('.panel'); if (p) p.scrollIntoView({ block: 'nearest' }); }
+      if (d.lock != null) { sel = +d.lock; ss = Core.session(room, QX, { ordered: true }); ss.i = sel; view(); var p = root.querySelector('.panel'); if (p) p.scrollIntoView({ block: 'nearest' }); }
       else if (d.opt != null) { ss.answer(+d.opt); view(); }
       else if (d.cam) { cc.s = +d.cam; cc.i = 0; cc.pick = null; cctv(); }
       else if (d.ox != null) { var x = OX.filter(function (p) { return p.s === cc.s; })[cc.i]; cc.pick = +d.ox; Core.record(x.id, cc.pick === x.a); cctv(); }
@@ -81,7 +81,7 @@
       else if (b.hasAttribute('data-dnext')) { dr.next(); vault(); }
       else if (b.hasAttribute('data-reset')) { if (confirm('기록을 모두 지울까요?')) { Core.reset(); record(); } }
     });
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr && dr.check(e.target.elements.ans.value)) vault(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr) dr.check(e.target.elements.ans.value, function () { vault(); }); });
     var t = Core.params.get('t'), s = +Core.params.get('s');
     room = s >= 1 && s <= 5 ? s : 1;
     if (t === 'notebook') notebook(); else if (t === 'rank') record(); else if (t === 'cctv') cctv(); else if (t === 'final') finalMenu(); else view();

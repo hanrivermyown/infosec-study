@@ -14,7 +14,7 @@
     '로그 관리': 'u-w-b-l 순서로 외워라. 지금(utmp) · 과거(wtmp) · 실패(btmp) · 마지막(lastlog).',
     '윈도우 보안': '윈도우 서버의 열쇠 보관함은 SAM. 이벤트 뷰어는 CCTV다.',
     '악성코드': '위장은 트로이, 독자 전파는 웜, 숙주 감염은 바이러스, 몸값은 랜섬.',
-    'TCP/IP와 포트스캔': '닫힌 포트의 비명은 RST. 조용하면 열려 있다.',
+    'TCP/IP와 포트스캔': '닫힌 포트의 비명은 RST. FIN·NULL·Xmas에서 조용하면 open|filtered, SYN 스캔에서 조용하면 대개 filtered다.',
     'DoS / DDoS 공격': '공격 이름이 수법의 힌트다. Land는 제자리, Smurf는 증폭, Teardrop은 조각.',
     '스푸핑과 스니핑': '속이는 건 Spoofing, 엿듣는 건 Sniffing. 암호화가 최고의 방어.',
     '보안 장비와 VPN': 'IDS는 CCTV, IPS는 경비원. AH는 도장, ESP는 도장 + 봉투.',
@@ -35,7 +35,7 @@
   var QX = {
     's1-01': ['압수한 서버에서 계정 패스워드 해시를 확인하려 한다. 해시값이 저장된 파일은?', '범인이 제일 먼저 노렸을 파일이다. /etc/passwd는 누구나 읽을 수 있어 해시를 /etc/shadow로 분리했고, shadow는 root만 열람 가능하다.'],
     's1-02': ['현장 서버의 실행 파일 권한이 755다. 수사 기록에 옳게 적은 것은?', '7=소유자 rwx, 5=그룹 r-x, 5=기타 r-x. 쓰기는 소유자만 가능하니 범인이 파일을 바꾸려면 소유자 권한부터 탈취해야 한다.'],
-    's1-03': ['서버의 umask가 022다. 범인이 새로 만든 일반 파일의 기본 권한은?', '파일 기본 666에서 022를 빼면 644. 디렉터리였다면 777−022=755다.'],
+    's1-03': ['서버의 umask가 022다. 범인이 새로 만든 일반 파일의 기본 권한은?', '파일 기본 666에서 022에 켜진 비트를 제거하면 644, 디렉터리였다면 755다. 뺄셈이 아니라 비트 제거다.'],
     's1-04': ['비밀번호를 수차례 틀린 흔적이 있다. 로그인 실패 기록을 보는 lastb 명령이 읽는 파일은?', 'btmp가 실패 기록. 현재 접속자는 utmp, 로그인 이력은 wtmp(last), 계정별 마지막 접속은 lastlog다.'],
     's1-05': ['수상한 실행 파일에 SetUID가 걸려 있다. 일반 사용자가 실행하면 어떤 권한으로 동작하나?', '파일 소유자(대개 root)의 권한으로 실행된다. 범인이 권한 상승에 노린 바로 그 구멍이다.'],
     's1-06': ['윈도우 PC를 압수했다. 로컬 계정의 패스워드 해시를 담은 파일은?', 'SAM 파일. 이것이 덤프됐다면 로컬 계정 전체가 노출됐다고 봐야 한다.'],
@@ -66,7 +66,7 @@
     's5-03': ['복구 사이트 비교표를 작성 중이다. 복구 시간이 가장 짧은 것은?', '미러 > 핫 > 웜 > 콜드. 빠를수록 구축·운영비가 크다.'],
     's5-04': ['자산가치 1,000만 원, 노출계수 0.5, ARO 2. 감사관이 연간 예상 손실액(ALE)을 묻는다.', 'SLE = 1,000×0.5 = 500만 원, ALE = 500×2 = 1,000만 원.'],
     's5-05': ['ISMS-P 인증기준을 설명하라. 구성에 포함되지 않는 것은?', '관리체계 / 보호대책 / 개인정보 처리 단계별 요구사항의 3개 영역이다.'],
-    's5-06': ['BCP의 첫 단계로, 중단 시 영향을 평가해 핵심 업무와 복구 우선순위를 정하는 절차는?', 'BIA(업무영향분석). 여기서 RTO(복구 목표 시간)와 RPO(복구 목표 시점)도 정한다.'],
+    's5-06': ['BCP 수립 과정에서, 중단 시 영향을 평가해 핵심 업무와 복구 우선순위를 정하는 절차는?', 'BIA(업무영향분석). 여기서 RTO(복구 목표 시간)와 RPO(복구 목표 시점)도 정한다.'],
     's5-07': ['개인정보가 유출됐다. 처리자는 정보주체에게 원칙적으로 언제까지 통지해야 하나?', '시행령 기준 안 때로부터 72시간 이내. 법령은 개정될 수 있으니 시험 직전 최신 조문을 확인하라.']
   };
 
@@ -92,7 +92,7 @@
       return '<a class="case surface" href="study.html?s=' + s.id + '"><i class="deco pin"></i><span class="stamp ' + tones[si] + '">' + stat[si] + '</span>' +
         '<div class="no">' + unitLabel(s.id) + '</div><h3>' + UNITS[s.id - 1].title + '</h3><span class="title2">' + s.name + '</span>' +
         '<ul>' + s.topics.slice(0, 3).map(function (x) { return '<li>' + x.t + '</li>'; }).join('') + '</ul>' +
-        '<div class="rank"><span>해결률 ' + (t.pct == null ? '-' : t.pct + '%') + '</span><span>' + stars(s.diff) + '</span></div></a>';
+        '<div class="rank"><span>진도 ' + t.tried + '/' + t.total + ' · 정답률 ' + (t.pct == null ? '-' : t.pct + '%') + '</span><span>' + stars(s.diff) + '</span></div></a>';
     }).join('');
     var nextLine = rk.next == null ? '최고 계급 달성' : "다음 계급 '" + rk.nextName + "'까지 " + (rk.next - rk.xp) + ' 남음';
     r.innerHTML = top('home') + '<main class="wrap"><section class="intro">' +
@@ -194,7 +194,7 @@
     var rk = Core.rank(RANKS), all = Core.stats();
     return '<div class="surface panel rankbox"><div class="big">' + rk.name + '</div><p>' + rk.xp + ' XP · ' + (rk.next == null ? '최고 계급입니다' : "다음 계급 '" + rk.nextName + "'까지 " + (rk.next - rk.xp) + ' XP') + '</p>' +
       '<div class="progress"><i style="width:' + rk.pct + '%"></i></div><ol class="ladder">' + RANKS.map(function (n, i) { return '<li class="' + (i === rk.idx ? 'cur' : (i < rk.idx ? 'done' : '')) + '"><b>' + n + '</b><span>' + rk.steps[i] + ' XP~</span></li>'; }).join('') + '</ol></div>' +
-      '<div class="surface panel"><h4>사건별 해결률</h4><div class="bars">' + SUBJECTS.map(function (s) { var t = Core.stats(s.id); return '<div class="barrow"><span>' + unitLabel(s.id) + ' ' + s.name + '</span><div class="bar"><i style="width:' + (t.pct || 0) + '%"></i></div><em>' + (t.pct == null ? '-' : t.pct + '%') + '</em></div>'; }).join('') + '</div>' +
+      '<div class="surface panel"><h4>사건별 진도 · 정답률</h4><div class="bars">' + SUBJECTS.map(function (s) { var t = Core.stats(s.id); return '<div class="barrow"><span>' + unitLabel(s.id) + ' ' + s.name + '</span><div class="bar"><i style="width:' + (t.pct || 0) + '%"></i></div><em>' + t.tried + '/' + t.total + ' · ' + (t.pct == null ? '-' : t.pct + '%') + '</em></div>'; }).join('') + '</div>' +
       '<p class="small">푼 증거물 ' + all.tried + ' / ' + all.total + ' · 현재 해결 ' + all.right + '건 (1건 = 10 XP)</p></div>' +
       '<div class="actions"><button type="button" class="btn alt" data-reset>수사 기록 초기화</button></div>';
   }
@@ -219,7 +219,7 @@
       else if (b.hasAttribute('data-wrong')) { V.tab = 'quiz'; V.s = 'wrong'; V.ss = null; render(); window.scrollTo(0, 0); }
       else if (b.hasAttribute('data-reset')) { if (confirm('수사 기록을 모두 지울까요? (되돌릴 수 없어요)')) { Core.reset(); render(); } }
     });
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (V.dr && V.dr.check(e.target.elements.ans.value)) render(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (V.dr) V.dr.check(e.target.elements.ans.value, function () { render(); }); });
     render();
   }
   Concepts.cyber = { home: home, study: study };

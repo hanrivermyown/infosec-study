@@ -78,7 +78,7 @@
       else if (b.hasAttribute('data-dnext')) { dr.next(); interview(); }
       else if (b.hasAttribute('data-reset')) { if (confirm('기록을 모두 지울까요?')) { Core.reset(); study.rank(); } }
     });
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr && dr.check(e.target.elements.ans.value)) interview(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr) dr.check(e.target.elements.ans.value, function () { interview(); }); });
     study.rank = function () {
       var rk = Core.rank(RANKS);
       page('<p class="kicker">별점 현황</p><h2>' + rk.name + '</h2><p>' + rk.xp + '점' + (rk.next == null ? '' : ' · ' + rk.nextName + '까지 ' + (rk.next - rk.xp) + '점') + '</p><ol class="recipe">' + COURSE.map(function (c, i) { return '<li class="on">' + c[1] + ' <b>' + st(stars(i + 1)) + '</b></li>'; }).join('') + '</ol><button type="button" class="b line" data-reset>기록 초기화</button>');

@@ -119,14 +119,14 @@
   function cabinet(n) { VS = n; var P = safePool(); VI = 0; for (var i = 0; i < P.length; i++) if (Core.last(P[i].id) !== 'r') { VI = i; break; } VR = null; VT = ''; safe(); }
   function study(r) {
     root = r;
-    r.addEventListener('submit', function (e) { e.preventDefault(); var t = e.target.elements.ans.value; if (!t.trim()) return; var q = safePool()[VI]; VT = t; VR = Core.grade(q, t); Core.record(q.id, VR.ok); safe(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); var t = e.target.elements.ans.value; if (!t.trim()) return; var q = safePool()[VI]; VT = t; Core.judge(q, t, function (res) { VR = res; Core.record(q.id, res.partial ? 'p' : res.ok, { text: t }); safe(); }); });
     r.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var d = b.dataset;
       if (d.cab) return cabinet(+d.cab);
       if (d.drawer != null) { VI = +d.drawer; VR = null; VT = ''; return safe(); }
       if (b.closest('form')) return;
-      if (d.open != null) { open = +d.open; ss = Core.session(sel, QX); ss.i = open; interrogate(); }
+      if (d.open != null) { open = +d.open; ss = Core.session(sel, QX, { ordered: true }); ss.i = open; interrogate(); }
       else if (d.ans != null) { var ok = ss.answer(+d.ans); if (ok) { var f = found(); f[qs(sel)[open].id] = 1; Core.local('det.found', f); } interrogate(); }
       else if (b.hasAttribute('data-retry')) { ss.picked = null; interrogate(); }
       else if (b.hasAttribute('data-close')) { verdict = null; board(); }

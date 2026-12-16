@@ -30,7 +30,7 @@
   var RAW = {
     1: [['신입씨, 리눅스 서버 점검 좀요. 패스워드 해시는 어느 파일에 있죠?', 'passwd는 누구나 읽을 수 있어서 해시를 shadow에 따로 둬요. shadow는 root 전용.'],
         ['배포 스크립트 권한이 755인데, 이게 무슨 뜻인지 정리해서 답 줘요.', '소유자 rwx, 그룹과 기타는 r-x. 쓰기는 소유자만이에요.'],
-        ['서버 umask가 022예요. 새로 만드는 파일 기본 권한은요?', '666에서 022 빼면 644. 디렉터리는 755.'],
+        ['서버 umask가 022예요. 새로 만드는 파일 기본 권한은요?', '666에서 022 비트를 제거하면 644. 디렉터리는 755. (뺄셈 아니에요)'],
         ['고객사에서 로그인 실패 이력 달래요. lastb가 읽는 파일이 뭐였죠?', 'btmp예요. 현재 접속은 utmp, 이력은 wtmp.'],
         ['점검 중에 SetUID 파일이 나왔어요. 일반 사용자가 실행하면 누구 권한이죠?', '파일 소유자 권한이에요. 소유자가 root면 권한 상승 위험이라 꼭 보고해야 해요.'],
         ['윈도우 PC 해시 유출 건인데, 로컬 계정 해시는 어디 저장돼요?', 'SAM 파일. 덤프 흔적부터 확인합시다.'],
@@ -202,11 +202,13 @@
         bar.innerHTML = '<form class="typebox">' + (q.type === 'short' ? '<input name="ans" autocomplete="off" placeholder="메시지 입력">' : '<textarea name="ans" rows="3" placeholder="보고 내용을 문장으로 입력"></textarea>') + '<button type="submit">전송</button></form>';
         var f = bar.querySelector('form'); f.elements.ans.focus();
         f.onsubmit = function (e) {
-          e.preventDefault(); var text = f.elements.ans.value, r = d.check(text); if (!r) return;
+          e.preventDefault(); var text = f.elements.ans.value;
+          d.check(text, function (r) {
           add('', Core.esc(text), true);
           var fb = r.ok ? '<span class="ok">👍 확인했어요.</span> ' : '<span class="no">✋ 다시 확인해요.</span> ';
           fb += q.type === 'short' ? (r.ok ? '' : '정답은 「' + q.ans[0] + '」. ') : '핵심어 ' + r.hit + '/' + r.total + (r.miss.length ? ' (빠짐: ' + r.miss.join(', ') + ')' : '') + '<br>모범 보고: ';
           say([[LEAD[n - 1], fb + q.e]], function () { replies([{ label: '다음 알람 확인', run: function () { d.next(); ask(); } }]); });
+          });
         };
       });
     }

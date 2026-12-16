@@ -77,7 +77,7 @@
     root = r;
     r.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-      if (d.meet != null) { ss = Core.session(hab, QX); ss.i = +d.meet; encounter(); window.scrollTo(0, 0); }
+      if (d.meet != null) { ss = Core.session(hab, QX, { ordered: true }); ss.i = +d.meet; encounter(); window.scrollTo(0, 0); }
       else if (b.hasAttribute('data-list')) { list(); window.scrollTo(0, 0); }
       else if (d.opt != null) { ss.answer(+d.opt); encounter(); }
       else if (d.twin) { var v = VERSUS.filter(function (x) { return x.id === d.twin; })[0]; V = { v: v, i: 0, miss: 0, pick: null, order: shuffle([0, 1, 2, 3]) }; twin(); }
@@ -88,7 +88,7 @@
       else if (b.hasAttribute('data-dnext')) { dr.next(); legend(); }
       else if (b.hasAttribute('data-reset')) { if (confirm('도감 기록을 모두 지울까요?')) { Core.reset(); note(); } }
     });
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr && dr.check(e.target.elements.ans.value)) legend(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (dr) dr.check(e.target.elements.ans.value, function () { legend(); }); });
     var t = Core.params.get('t'), s = +Core.params.get('s');
     hab = s >= 1 && s <= 5 ? s : 1;
     if (t === 'twin') twinMenu(); else if (t === 'legend') legendMenu(); else if (t === 'notebook') missed(); else if (t === 'rank') note(); else list();

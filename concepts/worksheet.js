@@ -38,7 +38,7 @@
   var QX = {
     's1-01': ['리눅스에서 비밀번호를 암호처럼 바꾼 값(해시)을 보관하는 파일은 무엇일까요?', '선생님 말씀: passwd는 누구나 볼 수 있어서 해시를 shadow 파일로 옮겨 놓았어요. shadow는 root 선생님만 열 수 있답니다.'],
     's1-02': ['파일에 755 라고 적혀 있어요. 이 숫자는 무슨 뜻일까요?', '선생님 말씀: 7은 주인(rwx), 5는 그룹(r-x), 5는 나머지(r-x). 쓰는 건 주인만 할 수 있어요.'],
-    's1-03': ['umask가 022일 때, 새로 만든 파일의 기본 권한은 몇일까요?', '선생님 말씀: 파일은 666에서 022를 빼요. 666−022=644! 폴더(디렉터리)는 777에서 빼서 755예요.'],
+    's1-03': ['umask가 022일 때, 새로 만든 파일의 기본 권한은 몇일까요?', '선생님 말씀: 파일은 666에서 022에 적힌 권한을 꺼요. 그래서 644! 폴더(디렉터리)는 755예요. 뺄셈이 아니랍니다.'],
     's1-04': ['로그인에 실패한 기록을 담는 파일은 무엇일까요? (lastb 명령으로 볼 수 있어요)', '선생님 말씀: btmp예요. b는 bad(나쁜)의 b! utmp=지금, wtmp=옛날, lastlog=마지막으로 접속한 때.'],
     's1-05': ['SetUID가 켜진 프로그램을 우리 반 친구가 실행하면, 누구의 권한으로 돌아갈까요?', '선생님 말씀: 프로그램 주인의 권한이에요. 주인이 root라면 아주 힘이 세서 꼭 점검해야 해요.'],
     's1-06': ['윈도우에서 로컬 계정의 비밀번호 해시를 담고 있는 파일은 무엇일까요?', '선생님 말씀: SAM 파일이에요. Security Account Manager의 줄임말이랍니다.'],
@@ -110,7 +110,7 @@
   function pool() {
     if (V.pool && V.poolKey === V.s) return V.pool;
     V.poolKey = V.s; V.picks = {}; V.graded = false;
-    V.pool = V.s === 'wrong' ? Core.wrong() : QB.filter(function (q) { return q.s === +V.s; });
+    V.pool = Core.shuffled(V.s === 'wrong' ? Core.wrong() : QB.filter(function (q) { return q.s === +V.s; })).map(Core.shuffleOptions);
     return V.pool;
   }
   function unitSheet() {
@@ -189,13 +189,21 @@
     return h + '</form>';
   }
   function gradeBack(form) {
-    var res = {}, any = false;
+    var res = {}, todo = [], texts = {};
     PB.filter(function (p) { return p.s === B.s; }).forEach(function (q) {
-      var t = form.elements[q.id].value; B.ans[q.id] = t;
-      if (t.trim()) { res[q.id] = Core.grade(q, t); Core.record(q.id, res[q.id].ok); any = true; } else res[q.id] = { ok: false, hit: 0, total: q.keys ? q.keys.length : 1, miss: [] };
+      var t = form.elements[q.id].value; B.ans[q.id] = texts[q.id] = t;
+      if (t.trim()) todo.push(q); else res[q.id] = { ok: false, hit: 0, total: q.keys ? q.keys.length : 1, miss: [] };
     });
-    if (!any) return alert('한 문제라도 써 주세요!');
-    B.res = res; render(); window.scrollTo(0, 0);
+    if (!todo.length) return alert('한 문제라도 써 주세요!');
+    var graded = [];
+    (function step(k) {
+      if (k === todo.length) {
+        graded.forEach(function (q) { Core.record(q.id, res[q.id].partial ? 'p' : res[q.id].ok, { text: texts[q.id] }); });
+        B.res = res; render(); window.scrollTo(0, 0); return;
+      }
+      var q = todo[k];
+      Core.judge(q, texts[q.id], function (r) { res[q.id] = r; graded.push(q); step(k + 1); });
+    })(0);
   }
 
   function render() {

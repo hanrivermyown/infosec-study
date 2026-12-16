@@ -31,7 +31,7 @@
   var QX = {
     's1-01': ['[질문] 리눅스 서버 관리 처음 해요ㅠㅠ 사용자 패스워드 해시값은 어느 파일에 저장되나요?', 'root_kim: passwd는 누구나 읽을 수 있어서 해시를 shadow로 옮겼어요. shadow는 root만 읽습니다.'],
     's1-02': ['[질문] 파일 권한이 755로 보이는데 이게 무슨 뜻인가요?', 'root_kim: 7=소유자(rwx), 5=그룹(r-x), 5=기타(r-x). 쓰기는 주인만 가능!'],
-    's1-03': ['[질문] umask를 022로 해두면 새로 만든 파일 권한은 몇이 되죠?', 'logmaster: 666에서 022를 빼면 644입니다. 디렉터리는 777에서 빼서 755.'],
+    's1-03': ['[질문] umask를 022로 해두면 새로 만든 파일 권한은 몇이 되죠?', 'logmaster: 666에서 022에 켜진 비트를 제거하면 644입니다. 디렉터리는 755. 뺄셈이 아니라 비트 제거예요.'],
     's1-04': ['[질문] 로그인 실패 기록은 lastb로 보던데, 어느 파일을 읽는 건가요?', 'logmaster: btmp예요. b는 bad로 외우세요. utmp=지금, wtmp=과거, lastlog=마지막.'],
     's1-05': ['[질문] SetUID 걸린 파일은 일반 사용자가 실행하면 누구 권한으로 돌아가요?', 'root_kim: 파일 주인 권한입니다. 주인이 root면 위험해서 보안 점검 1순위예요.'],
     's1-06': ['[질문] 윈도우는 로컬 계정 패스워드 해시를 어디에 저장하나요?', 'win_guru: SAM 파일입니다. Security Account Manager의 약자.'],
@@ -199,11 +199,13 @@
         if (d.done()) return lobby();
         if (d.res) { d.next(); if (d.done()) { say('안내', '정답 ' + d.hits + ' / 8', 'cy'); say(c.op, c.bye, 'cy'); return draw('[Enter] 대화방 목록'); } ask(); return draw(); }
         if (!raw) return;
-        var q = d.cur(), r = d.check(raw);
-        say('나', Core.esc(raw), 'cy');
-        if (r.ok) say(c.op, c.ok[d.i % 3], 'good'); else say(c.op, c.no[d.i % 3], 'badc');
-        say('SYSTEM', (q.type === 'short' ? '정답: ' + q.ans[0] + ' · ' : '핵심어 ' + r.hit + '/' + r.total + (r.miss.length ? ' (빠짐: ' + r.miss.join(', ') + ')' : '') + ' · 모범답안: ') + q.e, 'dim');
-        draw('[Enter] 다음 질문 · /q 나가기');
+        var q = d.cur();
+        d.check(raw, function (r) {
+          say('나', Core.esc(raw), 'cy');
+          if (r.ok) say(c.op, c.ok[d.i % 3], 'good'); else say(c.op, c.no[d.i % 3], 'badc');
+          say('SYSTEM', (q.type === 'short' ? '정답: ' + q.ans[0] + ' · ' : '핵심어 ' + r.hit + '/' + r.total + (r.miss.length ? ' (빠짐: ' + r.miss.join(', ') + ')' : '') + ' · 모범답안: ') + q.e, 'dim');
+          draw('[Enter] 다음 질문 · /q 나가기');
+        });
       }, hint || '답을 직접 치고 Enter · /q 나가기');
       window.scrollTo(0, document.body.scrollHeight);
     }

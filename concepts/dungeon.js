@@ -124,7 +124,7 @@
   }
   function study(r) {
     root = r;
-    r.addEventListener('submit', function (e) { e.preventDefault(); if (DR && DR.check(e.target.elements.ans.value)) spell(); });
+    r.addEventListener('submit', function (e) { e.preventDefault(); if (DR) DR.check(e.target.elements.ans.value, function () { spell(); }); });
     r.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.tome) { DR = Core.drill(+b.dataset.tome); spell(); window.scrollTo(0, 0); }
